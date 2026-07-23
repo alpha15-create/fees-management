@@ -1,0 +1,9 @@
+node_modules/
+public/node_modules/
+public/backend/node_modules/
+data/
+*.exe
+.env
+.DS_Store
+Thumbs.db
+desktop.ini

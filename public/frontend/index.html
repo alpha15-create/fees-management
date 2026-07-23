@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fee Management</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="page">
+      <section class="panel auth-panel" id="auth-panel" aria-labelledby="auth-heading">
+        <h2 id="auth-heading">Login</h2>
+        <p class="tagline">Choose your role and continue</p>
+        <div class="auth-tabs" role="tablist" aria-label="Login role">
+          <button type="button" class="btn btn-secondary auth-tab active" id="tab-admin" data-role-tab="admin">Admin</button>
+          <button type="button" class="btn btn-secondary auth-tab" id="tab-student" data-role-tab="student">Student</button>
+        </div>
+
+        <form id="admin-login-form" class="form auth-form" novalidate>
+          <label class="field">
+            <span>Admin name</span>
+            <input type="text" id="admin-username" autocomplete="username" required />
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input type="password" id="admin-password" autocomplete="current-password" required />
+          </label>
+          <button type="submit" class="btn btn-primary">Login as Admin</button>
+          <p class="helper-text">Demo admin: <strong>admin</strong> / <strong>admin123</strong></p>
+        </form>
+
+        <form id="student-login-form" class="form auth-form" novalidate hidden>
+          <label class="field">
+            <span>Student name</span>
+            <input type="text" id="student-login-name" placeholder="Enter full name" required />
+          </label>
+          <label class="field">
+            <span>Roll no.</span>
+            <input type="text" id="student-login-roll" placeholder="Example: 10A-17" required />
+          </label>
+          <button type="submit" class="btn btn-primary">Login as Student</button>
+        </form>
+        <p id="auth-message" class="message" role="status" aria-live="polite"></p>
+      </section>
+
+      <div id="app-shell" hidden>
+      <header class="header">
+        <h1>Fee Management</h1>
+        <p class="tagline">Track fee plans, dues, receipts, and payment history</p>
+        <div class="session-bar">
+          <p id="session-info" class="helper-text"></p>
+          <button type="button" class="btn btn-ghost" id="logout-btn">Logout</button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel form-panel" aria-labelledby="form-heading">
+          <h2 id="form-heading">Fee Record</h2>
+          <form id="record-form" class="form" novalidate>
+            <div class="grid-2">
+              <label class="field">
+                <span>Student name</span>
+                <input type="text" id="name" name="name" autocomplete="name" required />
+              </label>
+              <label class="field">
+                <span>Father name</span>
+                <input type="text" id="father" name="father" autocomplete="off" required />
+              </label>
+              <label class="field">
+                <span>Class</span>
+                <input type="text" id="studentClass" name="studentClass" placeholder="8A / 10B / BCA-1" required />
+              </label>
+              <label class="field">
+                <span>Fee month</span>
+                <input type="month" id="feeMonth" name="feeMonth" required />
+              </label>
+              <label class="field">
+                <span>Total fee</span>
+                <input type="number" id="amount" name="amount" inputmode="decimal" min="0" step="0.01" required />
+              </label>
+              <label class="field">
+                <span>Discount</span>
+                <input type="number" id="discount" name="discount" inputmode="decimal" min="0" step="0.01" value="0" />
+              </label>
+              <label class="field">
+                <span>Paid amount</span>
+                <input type="number" id="paidAmount" name="paidAmount" inputmode="decimal" min="0" step="0.01" value="0" />
+              </label>
+              <label class="field">
+                <span>Due date</span>
+                <input type="date" id="dueDate" name="dueDate" required />
+              </label>
+              <label class="field">
+                <span>Payment mode</span>
+                <select id="paymentMode" name="paymentMode">
+                  <option value="Cash">Cash</option>
+                  <option value="UPI">UPI</option>
+                  <option value="Card">Card</option>
+                  <option value="Bank Transfer">Bank Transfer</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Roll no.</span>
+                <input type="text" id="rollNo" name="rollNo" placeholder="Optional" />
+              </label>
+            </div>
+            <label class="field">
+              <span>Notes</span>
+              <input type="text" id="notes" name="notes" maxlength="120" placeholder="Optional note for receipt" />
+            </label>
+            <div class="actions">
+              <button type="submit" class="btn btn-primary" id="submit-btn">Add record</button>
+              <button type="button" class="btn btn-secondary" id="cancel-edit" hidden>Cancel edit</button>
+            </div>
+          </form>
+          <p id="form-message" class="message" role="status" aria-live="polite"></p>
+
+          <section id="student-check-section">
+            <hr class="section-sep" />
+            <h2 id="student-check-heading">Student Check</h2>
+            <p class="helper-text">Students can check how much they paid and pending dues.</p>
+            <form id="student-check-form" class="student-check-form" novalidate>
+              <label class="field">
+                <span>Roll no. or student name</span>
+                <input type="text" id="student-query" placeholder="Example: 10A-17 or Aarav" required />
+              </label>
+              <div class="actions">
+                <button type="submit" class="btn btn-primary">Check my fees</button>
+                <button type="button" class="btn btn-secondary" id="student-logout-btn">Logout</button>
+              </div>
+            </form>
+            <div id="student-result" class="student-result" hidden></div>
+          </section>
+        </section>
+
+        <section class="panel list-panel" aria-labelledby="list-heading">
+          <div class="kpis" id="kpis">
+            <article class="kpi-card">
+              <p>Total expected</p>
+              <h3 id="kpi-total">INR 0</h3>
+            </article>
+            <article class="kpi-card">
+              <p>Collected</p>
+              <h3 id="kpi-collected">INR 0</h3>
+            </article>
+            <article class="kpi-card">
+              <p>Pending dues</p>
+              <h3 id="kpi-pending">INR 0</h3>
+            </article>
+            <article class="kpi-card">
+              <p>Overdue students</p>
+              <h3 id="kpi-overdue">0</h3>
+            </article>
+          </div>
+          <div class="list-header">
+            <h2 id="list-heading">All records</h2>
+            <div class="header-actions">
+              <input type="search" id="search-input" placeholder="Search name/class/father" />
+              <select id="status-filter">
+                <option value="all">All status</option>
+                <option value="Paid">Paid</option>
+                <option value="Partial">Partial</option>
+                <option value="Unpaid">Unpaid</option>
+                <option value="Overdue">Overdue</option>
+              </select>
+              <button type="button" class="btn btn-ghost" id="refresh-btn" title="Reload from server">
+                Refresh
+              </button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th scope="col">Student</th>
+                  <th scope="col">Class</th>
+                  <th scope="col">Father</th>
+                  <th scope="col">Month</th>
+                  <th scope="col">Total</th>
+                  <th scope="col">Paid</th>
+                  <th scope="col">Due</th>
+                  <th scope="col">Status</th>
+                  <th scope="col" class="col-actions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="records-body">
+                <tr class="empty-row">
+                  <td colspan="4">Loading…</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+      </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
